@@ -197,6 +197,31 @@
   .pager button.active{background:var(--ink);border-color:var(--ink);color:#fff}
   .pager button:disabled{opacity:.35;cursor:not-allowed}
   .empty{text-align:center;padding:34px 16px;color:var(--muted);font-weight:600}
+
+  /* Category Award Catalog (No Student Names) */
+  .cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:960px){.cat-grid{grid-template-columns:1fr}}
+  .cat-box{
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fcfbf8;
+  }
+  .cat-box-head{
+    padding:12px 16px;color:#fff;font-weight:800;font-size:14.5px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .cat-box-head small{font-weight:600;opacity:.92;font-size:12px}
+  .cat-list{list-style:none;margin:0;padding:8px 16px 12px;max-height:340px;overflow-y:auto}
+  .cat-list li{
+    padding:9px 0;border-bottom:1px dashed #e6dfd3;font-size:13px;line-height:1.5;
+  }
+  .cat-list li:last-child{border-bottom:none}
+  .cl-title{font-weight:700;color:var(--ink)}
+  .cl-meta{font-size:12px;color:var(--muted);margin-top:2px;display:flex;flex-wrap:wrap;gap:6px 10px}
+  .cl-aw{color:#8c3b4a;font-weight:600}
+  .copy-btn{
+    background:#f4f1ea;border:1px solid #dfd8ca;color:#2c3240;border-radius:8px;
+    padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+  }
+  .copy-btn:hover{background:#e9e3d7}
   footer{text-align:center;margin-top:30px;font-size:12.5px;color:var(--muted)}
 </style>
 </head>
@@ -283,6 +308,17 @@
       <div class="sub">僅統計「個人獎項」類別中最活躍之學生</div>
       <div class="star-list" id="starList"></div>
     </div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <div class="thead-bar">
+      <div>
+        <h2 style="margin:0">各範疇獎項總覽清單（不含學生姓名）</h2>
+        <div class="sub" style="margin:2px 0 0">按範疇與比賽彙整去重，適合直接貼上周年報告、場刊或簡報</div>
+      </div>
+      <button class="copy-btn" id="copyCatalogBtn">📋 複製清單（純文字）</button>
+    </div>
+    <div class="cat-grid" id="catCatalog"></div>
   </section>
 
   <section class="card">
@@ -565,6 +601,82 @@ function exportCSV(){
   a.click();
 }
 
+function renderCatalog(data){
+  const el = document.getElementById("catCatalog");
+  const groups = {};
+  data.forEach(r => {
+    const k = r.k || "其他";
+    if (!groups[k]) groups[k] = {};
+    const compKey = `${r.y}||${r.c}`;
+    if (!groups[k][compKey]) {
+      groups[k][compKey] = { y:r.y, c:r.c, o:r.o, awards:new Set(), cnt:0 };
+    }
+    const g = groups[k][compKey];
+    if (r.a) g.awards.add(r.a);
+    if (!g.o && r.o) g.o = r.o;
+    g.cnt++;
+  });
+  const orderedCats = cats.filter(k => groups[k]);
+  if (!orderedCats.length) {
+    el.innerHTML = `<div class="empty">目前篩選範圍暫無獎項紀錄。</div>`;
+    return;
+  }
+  el.innerHTML = orderedCats.map(k => {
+    const items = Object.values(groups[k]).sort((a,b) => b.y.localeCompare(a.y) || a.c.localeCompare(b.c,"zh-Hant"));
+    const col = CAT_COLORS[k] || "#7c8494";
+    const lis = items.map(it => {
+      const awList = [...it.awards].slice(0,8).join("、") + (it.awards.size > 8 ? ` 等 ${it.awards.size} 項` : "");
+      return `<li>
+        <div class="cl-title">${esc(it.c)}</div>
+        <div class="cl-meta">
+          <span>${esc(it.y)}</span>
+          ${it.o ? `<span>主辦：${esc(it.o)}</span>` : ""}
+          ${awList ? `<span class="cl-aw">${esc(awList)}</span>` : ""}
+          <span>(${it.cnt} 項次)</span>
+        </div>
+      </li>`;
+    }).join("");
+    return `<div class="cat-box">
+      <div class="cat-box-head" style="background:${col}">
+        <span>${esc(k)}</span>
+        <small>${items.length} 項賽事</small>
+      </div>
+      <ul class="cat-list">${lis}</ul>
+    </div>`;
+  }).join("");
+}
+
+function copyCatalogText(){
+  const data = getFiltered();
+  const groups = {};
+  data.forEach(r => {
+    const k = r.k || "其他";
+    if (!groups[k]) groups[k] = {};
+    const compKey = `${r.y}||${r.c}`;
+    if (!groups[k][compKey]) groups[k][compKey] = { y:r.y, c:r.c, o:r.o, awards:new Set() };
+    if (r.a) groups[k][compKey].awards.add(r.a);
+    if (!groups[k][compKey].o && r.o) groups[k][compKey].o = r.o;
+  });
+  let out = [];
+  cats.filter(k => groups[k]).forEach(k => {
+    out.push(`【${k}】`);
+    Object.values(groups[k]).sort((a,b)=>b.y.localeCompare(a.y)).forEach(it => {
+      const org = it.o ? `（${it.o}）` : "";
+      const aw = [...it.awards].join("、");
+      out.push(`- [${it.y}] ${it.c}${org}${aw ? "｜" + aw : ""}`);
+    });
+    out.push("");
+  });
+  const text = out.join("\n").trim();
+  const btn = document.getElementById("copyCatalogBtn");
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent; btn.textContent = "✅ 已複製清單";
+    setTimeout(() => btn.textContent = orig, 1800);
+  }).catch(() => {
+    prompt("請手動複製以下清單：", text);
+  });
+}
+
 function update(){
   renderPills();
   const data = getFiltered();
@@ -575,8 +687,11 @@ function update(){
   renderHeatmap();
   renderOrgs(data);
   renderStars(data);
+  renderCatalog(data);
   renderTable(data);
 }
+
+document.getElementById("copyCatalogBtn").onclick = copyCatalogText;
 
 document.getElementById("searchBox").addEventListener("input", e => {
   state.q = e.target.value; state.page = 1; update();
