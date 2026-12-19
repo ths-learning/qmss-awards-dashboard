@@ -222,11 +222,117 @@
     padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
   }
   .copy-btn:hover{background:#e9e3d7}
+  /* Theme Switcher Bar */
+  .theme-bar{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:10px 16px;margin-bottom:14px;
+    box-shadow:0 4px 12px -8px rgba(0,0,0,.07);
+  }
+  .theme-lbl{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .theme-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .tbtn{
+    border:1.5px solid var(--line);background:transparent;color:var(--ink);
+    padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:700;
+    cursor:pointer;font-family:inherit;transition:.15s;
+  }
+  .tbtn:hover{border-color:var(--gold)}
+  .tbtn.active{background:var(--ink);color:var(--card);border-color:var(--ink)}
+
+  /* Theme 2: 清新校園 (Fresh Campus) */
+  body[data-theme="campus"]{
+    --bg:#eef6fc; --card:#ffffff; --ink:#17324d; --muted:#56708a; --line:#d4e4f2;
+    --gold:#0ea5e9; --gold-bg:#e0f2fe; --ind:#059669; --ind-soft:#d1fae5; --grp:#e11d48; --grp-soft:#ffe4e6;
+  }
+  body[data-theme="campus"] .hero{
+    background:linear-gradient(135deg,#0284c7 0%,#06b6d4 55%,#10b981 100%);
+    border:none;border-radius:26px;box-shadow:0 18px 34px -16px rgba(2,132,199,.45);
+  }
+  body[data-theme="campus"] .hero h1{font-family:"Noto Sans TC",sans-serif;letter-spacing:.02em}
+  body[data-theme="campus"] .card,
+  body[data-theme="campus"] .kpi,
+  body[data-theme="campus"] .filters{border-radius:22px;border-width:1.5px}
+  body[data-theme="campus"] .btn-gold{background:#fef08a;color:#1e3a5f}
+
+  /* Theme 3: 日系雜誌 (Minimalist Magazine) */
+  body[data-theme="magazine"]{
+    --bg:#f6f3ed; --card:#fcfbf8; --ink:#222220; --muted:#6f6b63; --line:#d9d2c5;
+    --gold:#6b7a5e; --gold-bg:#ecefe9; --ind:#4c6a58; --ind-soft:#e8efe9; --grp:#9c5a44; --grp-soft:#f5e9e4;
+  }
+  body[data-theme="magazine"] .hero{
+    background:#fcfbf8;color:#222220;border:1px solid #222220;border-radius:0;box-shadow:none;
+    border-top:5px solid #222220;
+  }
+  body[data-theme="magazine"] .hero-kicker{color:#6b7a5e}
+  body[data-theme="magazine"] .hero p{color:#5a564f}
+  body[data-theme="magazine"] .btn-gold{background:#222220;color:#fcfbf8;border-radius:0}
+  body[data-theme="magazine"] .btn-outline{background:transparent;color:#222220;border:1px solid #222220;border-radius:0}
+  body[data-theme="magazine"] .card,
+  body[data-theme="magazine"] .kpi,
+  body[data-theme="magazine"] .filters,
+  body[data-theme="magazine"] .theme-bar,
+  body[data-theme="magazine"] .cat-box,
+  body[data-theme="magazine"] .table-wrap{border-radius:0;box-shadow:none}
+  body[data-theme="magazine"] .kpi{border-left:none;border-top:3px solid var(--accent,var(--gold))}
+  body[data-theme="magazine"] .grid-2{grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:960px){body[data-theme="magazine"] .grid-2{grid-template-columns:1fr}}
+
+  /* Theme 4: 暗夜鎏金 (Obsidian Gala) */
+  body[data-theme="obsidian"]{
+    --bg:#121318; --card:#1b1d25; --ink:#f3eee2; --muted:#a6a095; --line:#2e313e;
+    --gold:#d4af5f; --gold-bg:#2c2518; --ind:#4fb89c; --ind-soft:#19332d; --grp:#d66e7d; --grp-soft:#381e24;
+  }
+  body[data-theme="obsidian"] .hero{
+    background:linear-gradient(135deg,#0d0e12 0%,#261d14 60%,#3b2d18 100%);
+    border:1px solid #d4af5f;box-shadow:0 20px 44px -18px rgba(0,0,0,.8);
+  }
+  body[data-theme="obsidian"] .hero h1{color:#f5d996}
+  body[data-theme="obsidian"] .search,
+  body[data-theme="obsidian"] .cat-box,
+  body[data-theme="obsidian"] .star-row,
+  body[data-theme="obsidian"] table.main th{background:#232631;color:var(--ink);border-color:#343848}
+  body[data-theme="obsidian"] table.main tr:hover td{background:#222530}
+  body[data-theme="obsidian"] table.main td{border-bottom-color:#262936}
+  body[data-theme="obsidian"] .pill{background:#252834;color:#d6d0c4}
+  body[data-theme="obsidian"] .pill.active{background:#d4af5f;color:#121318}
+  body[data-theme="obsidian"] .pager button{background:#1b1d25;color:#f3eee2;border-color:#343848}
+  body[data-theme="obsidian"] .htrack,
+  body[data-theme="obsidian"] .strack{background:#262936}
+  body[data-theme="obsidian"] .copy-btn{background:#252834;color:#f3eee2;border-color:#3a3e4f}
+  body[data-theme="obsidian"] .yr{color:#f0d28b}
+
+  /* Theme 5: 色彩簡報 (Bold Bento) */
+  body[data-theme="bento"]{
+    --bg:#f4f5f9; --card:#ffffff; --ink:#18181b; --muted:#52525b; --line:#e4e4e7;
+    --gold:#4f46e5; --gold-bg:#eef2ff; --ind:#0d9488; --ind-soft:#ccfbf1; --grp:#ea580c; --grp-soft:#ffedd5;
+  }
+  body[data-theme="bento"] .hero{
+    background:linear-gradient(125deg,#312e81 0%,#4f46e5 52%,#ec4899 100%);
+    border:none;border-radius:20px;
+  }
+  body[data-theme="bento"] .hero h1{font-family:"Noto Sans TC",sans-serif;letter-spacing:.03em}
+  body[data-theme="bento"] .kpis{gap:16px}
+  body[data-theme="bento"] .kpi{border-left:none;border-top:6px solid var(--accent,var(--gold));border-radius:18px;box-shadow:0 8px 20px -12px rgba(79,70,229,.22)}
+  body[data-theme="bento"] .card{border-radius:18px;box-shadow:0 8px 22px -14px rgba(24,24,27,.14)}
+  body[data-theme="bento"] .cat-grid{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:1100px){body[data-theme="bento"] .cat-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:680px){body[data-theme="bento"] .cat-grid{grid-template-columns:1fr}}
+
   footer{text-align:center;margin-top:30px;font-size:12.5px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="theme-bar" aria-label="排版主題切換">
+    <span class="theme-lbl">🎨 排版風格切換（共 5 款）</span>
+    <div class="theme-btns" id="themeBtns">
+      <button class="tbtn active" data-set-theme="default">① 典雅年鑑</button>
+      <button class="tbtn" data-set-theme="campus">② 清新校園</button>
+      <button class="tbtn" data-set-theme="magazine">③ 日系雜誌</button>
+      <button class="tbtn" data-set-theme="obsidian">④ 暗夜鎏金</button>
+      <button class="tbtn" data-set-theme="bento">⑤ 色彩簡報</button>
+    </div>
+  </nav>
   <header class="hero">
     <div class="hero-kicker">Queen Maud Secondary School · Annual Honour Archive (2022–2027)</div>
     <h1>慕德榮耀年鑑・學生獲獎統計</h1>
@@ -692,6 +798,23 @@ function update(){
 }
 
 document.getElementById("copyCatalogBtn").onclick = copyCatalogText;
+
+// Theme switcher with localStorage persistence
+function applyTheme(t){
+  if (t === "default") document.body.removeAttribute("data-theme");
+  else document.body.setAttribute("data-theme", t);
+  document.querySelectorAll("#themeBtns .tbtn").forEach(b => {
+    b.classList.toggle("active", b.dataset.setTheme === t);
+  });
+  try { localStorage.setItem("qmss_awards_theme", t); } catch(e){}
+}
+document.querySelectorAll("#themeBtns .tbtn").forEach(b => {
+  b.onclick = () => applyTheme(b.dataset.setTheme);
+});
+try {
+  const savedTheme = localStorage.getItem("qmss_awards_theme");
+  if (savedTheme) applyTheme(savedTheme);
+} catch(e){}
 
 document.getElementById("searchBox").addEventListener("input", e => {
   state.q = e.target.value; state.page = 1; update();
